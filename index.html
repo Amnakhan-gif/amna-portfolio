@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amna Khan — Full Stack &amp; Security Development</title>
+<meta name="description" content="Amna Khan — BSIT student, Full Stack Development &amp; Cybersecurity intern portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12181B;
+    --ink-soft:#1D262A;
+    --paper:#F6F4EE;
+    --paper-dim:#EAE7DC;
+    --signal:#35C9B0;
+    --signal-dim:#1F8F7E;
+    --amber:#E2A33D;
+    --slate:#5B6668;
+    --slate-light:#8A9497;
+    --line: rgba(18,24,27,0.12);
+    --line-dark: rgba(246,244,238,0.14);
+
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+
+    --max-w: 1120px;
+    --radius: 4px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  }
+
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{ font-family:var(--font-display); margin:0; line-height:1.1; letter-spacing:-0.01em; }
+  p{ margin:0; }
+  a{ color:inherit; }
+  ul{ margin:0; padding:0; list-style:none; }
+  img{ max-width:100%; display:block; }
+
+  .container{ width:100%; max-width:var(--max-w); margin-inline:auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+  .eyebrow{ font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--signal-dim); }
+
+  .skip-link{ position:absolute; left:-999px; top:0; background:var(--signal); color:var(--ink); padding:0.6rem 1rem; z-index:100; font-family:var(--font-mono); font-size:0.85rem; border-radius:0 0 var(--radius) 0; }
+  .skip-link:focus{ left:0; }
+  :focus-visible{ outline: 2px solid var(--signal); outline-offset: 3px; }
+
+  header.site-header{ position:sticky; top:0; z-index:50; background:rgba(246,244,238,0.92); backdrop-filter: blur(8px); border-bottom:1px solid var(--line); }
+  .nav-row{ display:flex; align-items:center; justify-content:space-between; padding-block:0.9rem; }
+  .logo{ font-family:var(--font-mono); font-weight:500; font-size:1rem; display:flex; align-items:center; gap:0.5rem; }
+  .logo .dot{ width:8px; height:8px; border-radius:50%; background:var(--signal); box-shadow:0 0 0 3px rgba(53,201,176,0.18); }
+
+  nav.primary-nav{ display:none; }
+  nav.primary-nav ul{ display:flex; gap:1.6rem; }
+  nav.primary-nav a{ text-decoration:none; font-size:0.88rem; font-weight:500; color:var(--slate); position:relative; padding-block:0.25rem; }
+  nav.primary-nav a.active, nav.primary-nav a:hover{ color:var(--ink); }
+  nav.primary-nav a.active::after{ content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:var(--signal); }
+
+  .nav-toggle{ display:flex; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:0.5rem; }
+  .nav-toggle span{ width:22px; height:2px; background:var(--ink); display:block; transition: transform 0.25s ease, opacity 0.25s ease; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu{ display:none; flex-direction:column; border-top:1px solid var(--line); background:var(--paper); }
+  .mobile-menu.open{ display:flex; }
+  .mobile-menu a{ text-decoration:none; color:var(--ink); padding:0.9rem 1.25rem; font-size:0.95rem; font-weight:500; border-bottom:1px solid var(--line); }
+
+  .hero{ padding-block: clamp(2.5rem, 8vw, 5.5rem); display:grid; gap:1.5rem; }
+  .status-pill{ display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--font-mono); font-size:0.75rem; color:var(--signal-dim); border:1px solid var(--signal-dim); padding:0.35rem 0.75rem; border-radius:999px; width:fit-content; }
+  .status-pill .pulse{ width:7px; height:7px; border-radius:50%; background:var(--signal); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(53,201,176,0.5); } 50%{ box-shadow:0 0 0 5px rgba(53,201,176,0); } }
+
+  .hero h1{ font-size: clamp(2.1rem, 6vw, 3.6rem); max-width: 14ch; }
+  .hero h1 .accent{ color:var(--signal-dim); }
+  .hero-sub{ font-size: clamp(1rem, 2.2vw, 1.15rem); color:var(--slate); max-width:52ch; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:0.9rem; margin-top:0.5rem; }
+  .btn{ font-family:var(--font-body); font-weight:600; font-size:0.92rem; padding:0.75rem 1.4rem; border-radius:var(--radius); text-decoration:none; border:1px solid transparent; cursor:pointer; display:inline-flex; align-items:center; gap:0.5rem; }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ background:var(--signal-dim); }
+  .btn-outline{ border-color:var(--line); color:var(--ink); }
+  .btn-outline:hover{ border-color:var(--ink); }
+  .hero-meta{ display:flex; flex-wrap:wrap; gap:1.5rem; margin-top:1.5rem; font-family:var(--font-mono); font-size:0.78rem; color:var(--slate-light); }
+
+  section{ padding-block: clamp(3rem, 7vw, 5rem); }
+  .section-head{ display:grid; gap:0.5rem; margin-bottom: clamp(2rem, 5vw, 3rem); max-width:60ch; }
+  .section-head h2{ font-size: clamp(1.6rem, 4vw, 2.2rem); }
+  .section-head p{ color:var(--slate); }
+
+  .dark{ background:var(--ink); color:var(--paper); }
+  .dark .slate-text{ color:var(--slate-light); }
+  .dark .eyebrow{ color:var(--signal); }
+
+  .about-grid{ display:grid; gap:2rem; }
+  .about-text{ color:var(--slate); max-width:60ch; }
+  .about-text p + p{ margin-top:0.9rem; }
+  .focus-list{ display:grid; gap:0.9rem; border-top:1px solid var(--line); padding-top:1.25rem; }
+  .focus-list li{ display:flex; justify-content:space-between; gap:1rem; font-size:0.92rem; padding-block:0.4rem; }
+  .focus-list .tag-label{ font-weight:600; }
+  .focus-list .tag-sub{ font-family:var(--font-mono); font-size:0.78rem; color:var(--slate-light); }
+
+  .skills-map{ display:flex; flex-wrap:wrap; gap:0.7rem; }
+  .node{ font-family:var(--font-mono); font-size:0.82rem; padding:0.55rem 1rem; border:1px solid var(--line-dark); border-radius:999px; color:var(--paper); position:relative; transition: border-color 0.2s ease, background 0.2s ease; }
+  .node::before{ content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--signal); margin-right:0.5rem; vertical-align:middle; }
+  .node:hover{ border-color:var(--signal); background:rgba(53,201,176,0.08); }
+  .node[data-core="true"]{ border-color:var(--signal); background:rgba(53,201,176,0.1); }
+
+  .project-grid{ display:grid; gap:1.25rem; grid-template-columns: 1fr; }
+  .project-card{ border:1px solid var(--line); border-radius:var(--radius); background:#fff; overflow:hidden; }
+  .project-card-head{ width:100%; display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; padding:1.4rem; background:none; border:none; text-align:left; cursor:pointer; font-family:inherit; }
+  .project-index{ font-family:var(--font-mono); font-size:0.78rem; color:var(--slate-light); }
+  .project-card-head h3{ font-size:1.1rem; margin-top:0.35rem; }
+  .project-tagline{ color:var(--slate); font-size:0.9rem; margin-top:0.3rem; }
+  .chevron{ flex-shrink:0; width:20px; height:20px; border:1px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center; transition: transform 0.25s ease; font-size:0.75rem; color:var(--slate); }
+  .project-card[data-open="true"] .chevron{ transform: rotate(45deg); }
+  .project-body{ max-height:0; overflow:hidden; transition: max-height 0.3s ease; border-top:1px solid transparent; }
+  .project-card[data-open="true"] .project-body{ border-top:1px solid var(--line); }
+  .project-body-inner{ padding:1.1rem 1.4rem 1.4rem; display:grid; gap:0.8rem; }
+  .project-body-inner p{ color:var(--slate); font-size:0.92rem; }
+  .stack-row{ display:flex; flex-wrap:wrap; gap:0.5rem; }
+  .stack-chip{ font-family:var(--font-mono); font-size:0.72rem; padding:0.25rem 0.6rem; background:var(--paper-dim); border-radius:3px; color:var(--ink); }
+
+  /* Case study cards */
+  .case-grid{ display:grid; gap:1.5rem; grid-template-columns: 1fr; }
+  .case-card{ background:var(--ink-soft); border:1px solid var(--line-dark); border-radius:var(--radius); overflow:hidden; }
+  .case-card-top{ padding:1.5rem 1.5rem 1.1rem; display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; border-bottom:1px solid var(--line-dark); }
+  .case-number{ font-family:var(--font-mono); font-size:0.75rem; color:var(--signal); }
+  .case-card-top h3{ color:var(--paper); font-size:1.2rem; margin-top:0.4rem; }
+  .case-tagline{ color:var(--slate-light); font-size:0.88rem; margin-top:0.3rem; }
+  .case-status{ font-family:var(--font-mono); font-size:0.7rem; color:var(--signal); border:1px solid var(--signal-dim); padding:0.3rem 0.7rem; border-radius:999px; white-space:nowrap; height:fit-content; }
+  .case-body{ padding:1.3rem 1.5rem 1.6rem; display:grid; gap:1.1rem; }
+  .case-block h4{ font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--signal); margin-bottom:0.4rem; }
+  .case-block p{ color:var(--slate-light); font-size:0.9rem; }
+  .case-links{ display:flex; flex-wrap:wrap; gap:0.9rem; margin-top:0.3rem; }
+  .case-links a{ font-family:var(--font-mono); font-size:0.8rem; color:var(--signal); text-decoration:none; border-bottom:1px solid var(--signal-dim); padding-bottom:2px; }
+  .case-links a:hover{ color:var(--paper); }
+
+  .timeline{ display:grid; gap:1.75rem; border-left:1px solid var(--line-dark); padding-left:1.5rem; }
+  .timeline li{ position:relative; }
+  .timeline li::before{ content:""; position:absolute; left:-1.62rem; top:0.35rem; width:9px; height:9px; border-radius:50%; background:var(--signal); }
+  .timeline-date{ font-family:var(--font-mono); font-size:0.75rem; color:var(--signal); }
+  .timeline h3{ font-size:1.05rem; margin-top:0.3rem; color:var(--paper); }
+  .timeline p{ color:var(--slate-light); font-size:0.9rem; margin-top:0.3rem; }
+
+  .contact-inner{ display:grid; gap:2rem; }
+  .contact-links{ display:grid; gap:0.9rem; }
+  .contact-links a{ text-decoration:none; font-family:var(--font-mono); font-size:0.95rem; display:flex; align-items:center; gap:0.6rem; padding-block:0.5rem; border-bottom:1px solid var(--line); width:fit-content; }
+  .contact-links a:hover{ color:var(--signal-dim); }
+
+  footer.site-footer{ border-top:1px solid var(--line); padding-block:1.5rem; }
+  .footer-row{ display:flex; flex-direction:column; gap:0.5rem; font-size:0.8rem; color:var(--slate-light); font-family:var(--font-mono); }
+
+  @media (min-width:768px){
+    nav.primary-nav{ display:block; }
+    .nav-toggle{ display:none; }
+    .mobile-menu{ display:none !important; }
+    .about-grid{ grid-template-columns: 1.3fr 1fr; }
+    .project-grid{ grid-template-columns: repeat(2, 1fr); }
+    .case-grid{ grid-template-columns: repeat(2, 1fr); }
+    .contact-inner{ grid-template-columns: 1fr 1fr; align-items:start; }
+    .footer-row{ flex-direction:row; justify-content:space-between; }
+  }
+
+  @media (min-width:1024px){
+    .hero{ grid-template-columns: 1.4fr 1fr; align-items:center; }
+    .project-grid{ grid-template-columns: repeat(2, 1fr); gap:1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav-row">
+    <a href="#top" class="logo" aria-label="Amna Khan — home">
+      <span class="dot" aria-hidden="true"></span>
+      amna.khan
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#case-studies">Internship</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#case-studies">Internship</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="container">
+    <section class="hero" id="top">
+      <div class="hero-content">
+        <span class="status-pill"><span class="pulse" aria-hidden="true"></span> Open to internships — Software Dev · Cybersecurity · IT Support</span>
+        <h1>Building reliable systems, <span class="accent">layer by layer.</span></h1>
+        <p class="hero-sub">I'm Amna Khan, a BSIT student at NUTECH Islamabad. I design and build full-stack applications with an eye for secure, well-structured systems — from authentication layers to everyday tools people actually use.</p>
+        <div class="hero-actions">
+          <a href="#case-studies" class="btn btn-primary">View internship work</a>
+          <a href="#contact" class="btn btn-outline">Get in touch</a>
+        </div>
+        <div class="hero-meta">
+          <span>NUTECH, Islamabad</span>
+          <span>BSIT · 5th Semester</span>
+          <span>github.com/Amnakhan1414</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="about">
+    <div class="container about-grid">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2 style="margin-top:0.6rem;">A builder who reads the fine print.</h2>
+        <div class="about-text" style="margin-top:1.1rem;">
+          <p>I got into development the way most people get into cybersecurity — by wondering how things break. That curiosity is still what drives my work: I like systems that hold up under real conditions, not just the happy path.</p>
+          <p>Currently completing my BSIT at the National University of Technology, Islamabad, I split my focus between full-stack development and security fundamentals — building applications, then trying to find the gaps in them.</p>
+        </div>
+      </div>
+      <ul class="focus-list">
+        <li><span class="tag-label">Focus areas</span><span class="tag-sub">DEV / SEC / SUPPORT</span></li>
+        <li><span class="tag-label">Software Development</span><span class="tag-sub">Full-stack apps</span></li>
+        <li><span class="tag-label">Cybersecurity</span><span class="tag-sub">Auth &amp; system hardening</span></li>
+        <li><span class="tag-label">IT Support</span><span class="tag-sub">Troubleshooting &amp; ops</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills" class="dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Skills map</span>
+        <h2>What I build with.</h2>
+        <p class="slate-text">Core tools are marked — everything else is actively growing.</p>
+      </div>
+      <div class="skills-map" role="list">
+        <span class="node" data-core="true" role="listitem">HTML5</span>
+        <span class="node" data-core="true" role="listitem">CSS3 / Flexbox / Grid</span>
+        <span class="node" data-core="true" role="listitem">JavaScript</span>
+        <span class="node" data-core="true" role="listitem">Node.js / Express</span>
+        <span class="node" data-core="true" role="listitem">MongoDB / Mongoose</span>
+        <span class="node" role="listitem">PHP / MySQL</span>
+        <span class="node" data-core="true" role="listitem">REST API Design</span>
+        <span class="node" role="listitem">Authentication &amp; Access Control</span>
+        <span class="node" role="listitem">Git &amp; GitHub</span>
+        <span class="node" role="listitem">Responsive Design</span>
+        <span class="node" role="listitem">Postman / API Testing</span>
+        <span class="node" role="listitem">Deployment (Render/Railway/Pages)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTERNSHIP CASE STUDIES ============ -->
+  <section id="case-studies">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Decode Labs Internship</span>
+        <h2>Case studies — LearnSpace, end to end.</h2>
+        <p>Four milestones, one application: a learning platform built one layer at a time, from a static page to a fully connected full-stack system.</p>
+      </div>
+
+      <div class="case-grid">
+
+        <!-- Case Study 1 -->
+        <article class="case-card">
+          <div class="case-card-top">
+            <div>
+              <span class="case-number">PROJECT 01</span>
+              <h3>Responsive Frontend Interface</h3>
+              <p class="case-tagline">LearnSpace — the interface layer</p>
+            </div>
+            <span class="case-status">Complete</span>
+          </div>
+          <div class="case-body">
+            <div class="case-block">
+              <h4>Challenge</h4>
+              <p>Build a clean, mobile-first interface for a digital learning platform using only HTML, CSS, and vanilla JavaScript — no frameworks.</p>
+            </div>
+            <div class="case-block">
+              <h4>Approach</h4>
+              <p>Structured the page with semantic HTML5 landmarks, laid out sections with CSS Grid and Flexbox, and used media queries at 768px and 1024px to scale the layout from mobile to desktop. Added a JavaScript-driven mobile navigation toggle.</p>
+            </div>
+            <div class="case-block">
+              <h4>Outcome</h4>
+              <p>A fully responsive homepage — hero, features, courses, about, and contact sections — that adapts cleanly across phone, tablet, and desktop widths.</p>
+            </div>
+            <div class="stack-row">
+              <span class="stack-chip">HTML5</span>
+              <span class="stack-chip">CSS Grid</span>
+              <span class="stack-chip">Flexbox</span>
+              <span class="stack-chip">JavaScript</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 2 -->
+        <article class="case-card">
+          <div class="case-card-top">
+            <div>
+              <span class="case-number">PROJECT 02</span>
+              <h3>Backend API Development</h3>
+              <p class="case-tagline">LearnSpace — the logic layer</p>
+            </div>
+            <span class="case-status">Complete</span>
+          </div>
+          <div class="case-body">
+            <div class="case-block">
+              <h4>Challenge</h4>
+              <p>Design a backend API to handle course data — accepting requests, validating input, and responding predictably, including when things go wrong.</p>
+            </div>
+            <div class="case-block">
+              <h4>Approach</h4>
+              <p>Built a Node.js and Express REST API with GET and POST endpoints. Added two-layer input validation (missing fields, wrong types, empty strings) and returned proper HTTP status codes — 200, 201, and 400 — instead of failing silently.</p>
+            </div>
+            <div class="case-block">
+              <h4>Outcome</h4>
+              <p>A working, testable API verified end-to-end in Postman, covering both valid requests and edge cases like missing or malformed data.</p>
+            </div>
+            <div class="stack-row">
+              <span class="stack-chip">Node.js</span>
+              <span class="stack-chip">Express.js</span>
+              <span class="stack-chip">REST API</span>
+              <span class="stack-chip">Postman</span>
+            </div>
+            <div class="case-links">
+              <a href="https://github.com/Amnakhan1414/Backend-API" target="_blank" rel="noopener">↗ GitHub Repo</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 3 -->
+        <article class="case-card">
+          <div class="case-card-top">
+            <div>
+              <span class="case-number">PROJECT 03</span>
+              <h3>Database Integration</h3>
+              <p class="case-tagline">LearnSpace — the persistence layer</p>
+            </div>
+            <span class="case-status">Complete</span>
+          </div>
+          <div class="case-body">
+            <div class="case-block">
+              <h4>Challenge</h4>
+              <p>Move beyond in-memory data — connect the API to a real database so information survives past a single server session, and support full CRUD.</p>
+            </div>
+            <div class="case-block">
+              <h4>Approach</h4>
+              <p>Designed a Mongoose schema for courses with type and value constraints, connected the API to MongoDB Atlas, and implemented Create, Read, Update, and Delete operations — with validation enforced at both the route and schema level.</p>
+            </div>
+            <div class="case-block">
+              <h4>Outcome</h4>
+              <p>A persistent, fully testable data layer. Credentials were kept out of version control using environment variables, with all four operations verified in Postman.</p>
+            </div>
+            <div class="stack-row">
+              <span class="stack-chip">MongoDB Atlas</span>
+              <span class="stack-chip">Mongoose</span>
+              <span class="stack-chip">CRUD</span>
+              <span class="stack-chip">dotenv</span>
+            </div>
+            <div class="case-links">
+              <a href="https://github.com/Amnakhan1414/Database-Integration" target="_blank" rel="noopener">↗ GitHub Repo</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 4 -->
+        <article class="case-card">
+          <div class="case-card-top">
+            <div>
+              <span class="case-number">PROJECT 04</span>
+              <h3>Frontend &amp; Backend Integration</h3>
+              <p class="case-tagline">LearnSpace — bringing it together</p>
+            </div>
+            <span class="case-status">Complete · Live</span>
+          </div>
+          <div class="case-body">
+            <div class="case-block">
+              <h4>Challenge</h4>
+              <p>Connect the static frontend from Project 1 to the live database-backed API from Project 3 — replacing hardcoded content with real, dynamic data.</p>
+            </div>
+            <div class="case-block">
+              <h4>Approach</h4>
+              <p>Used the Fetch API with async/await to load, create, and delete courses directly from the browser. Added loading and error states so the UI degrades gracefully if the backend is unreachable, and enabled CORS on the server to allow cross-origin requests.</p>
+            </div>
+            <div class="case-block">
+              <h4>Outcome</h4>
+              <p>A fully connected application: the frontend is deployed on GitHub Pages, the backend on Railway, and courses added or deleted in the browser update the live database in real time.</p>
+            </div>
+            <div class="stack-row">
+              <span class="stack-chip">Fetch API</span>
+              <span class="stack-chip">Async/Await</span>
+              <span class="stack-chip">CORS</span>
+              <span class="stack-chip">GitHub Pages</span>
+              <span class="stack-chip">Railway</span>
+            </div>
+            <div class="case-links">
+              <a href="https://github.com/Amnakhan1414/Frontend-Backend-Integration" target="_blank" rel="noopener">↗ GitHub Repo</a>
+             <!-- <a href="https://amnakhan1414.github.io/Frontend-Backend-Integration/" target="_blank" rel="noopener">↗ Live Demo</a> -->
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Projects</span>
+        <h2>Academic work.</h2>
+        <p>University coursework projects, each tackling a different layer of the stack. Tap a card for details.</p>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+
+        <article class="project-card" data-open="false">
+          <button class="project-card-head" aria-expanded="false">
+            <div>
+              <span class="project-index">01</span>
+              <h3>Student Management System</h3>
+              <p class="project-tagline">Centralized records &amp; academic tracking</p>
+            </div>
+            <span class="chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="project-body">
+            <div class="project-body-inner">
+              <p>A system for managing student records, enrollment, and academic data with role-based views for staff and students.</p>
+              <div class="stack-row">
+                <span class="stack-chip">PHP</span>
+                <span class="stack-chip">MySQL</span>
+                <span class="stack-chip">HTML/CSS</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-open="false">
+          <button class="project-card-head" aria-expanded="false">
+            <div>
+              <span class="project-index">02</span>
+              <h3>Secure Multi-Layer Authentication System</h3>
+              <p class="project-tagline">Access control with layered verification</p>
+            </div>
+            <span class="chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="project-body">
+            <div class="project-body-inner">
+              <p>An authentication system built around multiple verification layers to reduce unauthorized access.</p>
+              <div class="stack-row">
+                <span class="stack-chip">PHP</span>
+                <span class="stack-chip">MySQL</span>
+                <span class="stack-chip">Session Security</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-open="false">
+          <button class="project-card-head" aria-expanded="false">
+            <div>
+              <span class="project-index">03</span>
+              <h3>E-Commerce Website</h3>
+              <p class="project-tagline">Product catalog, cart &amp; checkout flow</p>
+            </div>
+            <span class="chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="project-body">
+            <div class="project-body-inner">
+              <p>A full online store front covering product listings, cart management, and order flow.</p>
+              <div class="stack-row">
+                <span class="stack-chip">HTML/CSS</span>
+                <span class="stack-chip">JavaScript</span>
+                <span class="stack-chip">PHP</span>
+                <span class="stack-chip">MySQL</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-open="false">
+          <button class="project-card-head" aria-expanded="false">
+            <div>
+              <span class="project-index">04</span>
+              <h3>Library Management System</h3>
+              <p class="project-tagline">Book inventory &amp; issue/return tracking</p>
+            </div>
+            <span class="chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="project-body">
+            <div class="project-body-inner">
+              <p>A system to manage book inventory, issuing, and returns, with search and record tracking.</p>
+              <div class="stack-row">
+                <span class="stack-chip">PHP</span>
+                <span class="stack-chip">MySQL</span>
+                <span class="stack-chip">HTML/CSS</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Experience</span>
+        <h2>Where I've worked.</h2>
+      </div>
+      <ul class="timeline">
+        <li>
+          <span class="timeline-date">AUG 2026 — SEP 2026 · REMOTE</span>
+          <h3>Full Stack Development Intern — Decode Labs</h3>
+          <p>Completed four milestones building a learning platform end to end — from a responsive frontend to a fully integrated, deployed full-stack application. See case studies above.</p>
+        </li>
+        <li>
+          <span class="timeline-date">ONGOING</span>
+          <h3>BSIT, National University of Technology (NUTECH)</h3>
+          <p>5th semester coursework spanning software development, cybersecurity, and general IT — including cryptography, network security, and secure systems design.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact-inner">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2 style="margin-top:0.6rem;">Let's work together.</h2>
+        <p style="color:var(--slate); margin-top:0.9rem; max-width:44ch;">Looking for an intern who can move across the stack — front end today, security tomorrow? I'd like to hear from you.</p>
+      </div>
+      <div class="contact-links">
+       <a href="mailto:khaniorakzai1414@gmail.com">✉ khaniorakzai1414@gmail.com</a>
+        <a href="https://github.com/Amnakhan1414" target="_blank" rel="noopener">↗ github.com/Amnakhan1414</a>
+        <a href="#top">↑ Back to top</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>© 2026 Amna Khan</span>
+    <span>Built with HTML, CSS &amp; JavaScript — no frameworks.</span>
+  </div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.querySelectorAll('.project-card').forEach(card => {
+    const head = card.querySelector('.project-card-head');
+    const body = card.querySelector('.project-body');
+    head.addEventListener('click', () => {
+      const isOpen = card.getAttribute('data-open') === 'true';
+      const nextOpen = !isOpen;
+      card.setAttribute('data-open', String(nextOpen));
+      head.setAttribute('aria-expanded', String(nextOpen));
+      body.style.maxHeight = nextOpen ? body.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  const sections = document.querySelectorAll('main section[id], .hero[id]');
+  const navLinks = document.querySelectorAll('.primary-nav a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(section => spy.observe(section));
+</script>
+
+</body>
+</html>
